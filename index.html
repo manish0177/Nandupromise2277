@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Nandani 🐿️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root { --pink: #ff4d6d; --bg: #fff0f3; }
+        body { margin: 0; background: var(--bg); font-family: 'Poppins', sans-serif; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 100vh; }
+        .card { width: 85%; max-width: 380px; background: white; border-radius: 40px; padding: 25px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.1); border: 5px solid white; position: relative; z-index: 10; min-height: 520px; display: flex; flex-direction: column; justify-content: space-between; }
+        .step { display: none; animation: fadeIn 0.5s ease; }
+        .active { display: block; }
+        .sticker-photo { width: 110px; height: 110px; border-radius: 50%; border: 4px solid var(--pink); object-fit: cover; margin: 0 auto 10px; display: block; animation: float 3s infinite; background: #eee; }
+        .mm-photo { width: 100%; height: 200px; border-radius: 20px; object-fit: contain; margin-bottom: 15px; }
+        .btn { background: var(--pink); color: white; border: none; padding: 15px; border-radius: 50px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; font-size: 16px; box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3); }
+        #movingSq { position: absolute; font-size: 40px; cursor: pointer; z-index: 100; display: none; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/05/27/audio_1808f3030c.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="movingSq" onclick="caught()">🐿️</div>
+
+    <div class="card">
+        <img id="mainSticker" src="https://i.ibb.co/7tT82GKD/Snapchat-1180445161.jpg" class="sticker-photo">
+
+        <div class="step active" id="s0">
+            <img src="https://i.ibb.co/HTmLhMnB/Fondo-de-Mocha-y-Milk.jpg" class="mm-photo">
+            <h2>Oye Nandani 🐿️</h2>
+            <p>Pehle 3 chote Tasks, phir tumhare liye kuch khaas!</p>
+            <button class="btn" onclick="start()">Chalo Shuru! ➔</button>
+        </div>
+
+        <div class="step" id="s1">
+            <h2>Task 1: Catch Me!</h2>
+            <p>Isko pakad ke dikhao! 🐿️</p>
+        </div>
+
+        <div class="step" id="s2">
+            <h2>Task 2: Sachaai</h2>
+            <p>Duniya ka sabse bada Pagal kaun? 😂</p>
+            <button class="btn" onclick="go(3)">Main Hoon! ➔</button>
+        </div>
+
+        <div class="step" id="s3">
+            <img src="https://i.ibb.co/sv95fcCd/7b9563ce-5f63-40c0-ba17-903312d237c3.jpg" class="mm-photo">
+            <h2>Promise #1 ❤️</h2>
+            <p>"Main hamesha tera saath dunga."</p>
+            <button class="btn" onclick="go(4)">Next Promise ➔</button>
+        </div>
+
+        <div class="step" id="s4">
+            <img src="https://i.ibb.co/MkyLQ1rK/Images-By-Jana-On-Cuteeeeee-Cute-Bear-Drawings-Cute-Love-Cartoons-Cute-83.jpg" class="mm-photo">
+            <h2>Promise #2 ✨</h2>
+            <p>"Tujhe irritate aur hasana hamesha chalu rahega!"</p>
+            <button class="btn" onclick="go(5)">Next ➔</button>
+        </div>
+
+        <div class="step" id="s5">
+            <img src="https://i.ibb.co/zHmxxVc9/Milk-Mocha-Sick-Mocha.jpg" class="mm-photo">
+            <h2>Mera Haqq ❤️</h2>
+            <p><b>"Shikayat unhi se hoti hai jinpe Haqq hota hai!"</b></p>
+            <button class="btn" onclick="finish()">Accept & Finish 🤝</button>
+        </div>
+
+        <div class="step" id="s6">
+            <img src="https://i.ibb.co/chG4Dxps/Screenshot-2025-12-15-13-56-15-217-com-android-chrome-edit.jpg" class="mm-photo">
+            <h2>Happy Promise Day!</h2>
+            <p>Tu sabse best hai! 🐿️🫂</p>
+        </div>
+    </div>
+
+    <script>
+        const prsnl = [
+            "https://i.ibb.co/7tT82GKD/Snapchat-1180445161.jpg",
+            "https://i.ibb.co/tp0bYLGP/Snapchat-1681055564.jpg",
+            "https://i.ibb.co/WWgMsFG4/IMG-20230610-124602-347.jpg"
+        ];
+        let pIdx = 0;
+
+        // Auto-change personal photos
+        setInterval(() => {
+            pIdx = (pIdx + 1) % prsnl.length;
+            document.getElementById('mainSticker').src = prsnl[pIdx];
+        }, 3000);
+
+        function go(n) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('s' + n).classList.add('active');
+        }
+
+        function start() {
+            var audio = document.getElementById('bgMusic');
+            audio.play().then(() => {
+                console.log("Playing...");
+            }).catch(error => {
+                console.log("Autoplay blocked, but user clicked.");
+            });
+            go(1);
+            document.getElementById('movingSq').style.display = 'block';
+            moveSq();
+        }
+
+        function moveSq() {
+            const s = document.getElementById('movingSq');
+            s.style.top = Math.random() * 70 + 'vh';
+            s.style.left = Math.random() * 70 + 'vw';
+        }
+
+        function caught() {
+            document.getElementById('movingSq').style.display = 'none';
+            go(2);
+        }
+
+        function finish() {
+            confetti({ particleCount: 200, spread: 70 });
+            go(6);
+        }
+
+        setInterval(() => {
+            if(document.getElementById('s1').classList.contains('active')) moveSq();
+        }, 800);
+    </script>
+</body>
+  </html>
+
